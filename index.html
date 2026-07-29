@@ -122,12 +122,13 @@
       }
 
       .page {
-        width: min(1220px, calc(100% - 28px));
+        width: 100%;
         min-height: 100vh;
-        margin: 18px auto 56px;
+        margin: 0;
         background: var(--paper-soft);
-        border: 2px solid var(--line);
-        box-shadow: 0 22px 70px rgba(23, 18, 12, 0.18);
+        border-top: 2px solid var(--line);
+        border-bottom: 2px solid var(--line);
+        box-shadow: none;
         animation: paperIn 620ms ease both;
       }
 
