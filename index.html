@@ -97,6 +97,21 @@
         }
       }
 
+      @keyframes welcomeDrift {
+        0% {
+          opacity: 0;
+          transform: translate3d(0, 28px, 0) scale(0.92);
+        }
+        18%,
+        74% {
+          opacity: var(--o, 0.92);
+        }
+        100% {
+          opacity: 0;
+          transform: translate3d(var(--dx, 26px), -42px, 0) scale(1.08);
+        }
+      }
+
       @keyframes scanline {
         from {
           transform: translateY(-100%);
@@ -107,11 +122,13 @@
       }
 
       .page {
-        width: min(1180px, calc(100% - 28px));
-        margin: 18px auto 56px;
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
         background: var(--paper-soft);
-        border: 2px solid var(--line);
-        box-shadow: 0 18px 70px var(--shadow);
+        border-top: 2px solid var(--line);
+        border-bottom: 2px solid var(--line);
+        box-shadow: none;
         animation: paperIn 620ms ease both;
       }
 
@@ -130,13 +147,14 @@
         position: fixed;
         inset: 0;
         z-index: 100;
-        display: grid;
-        place-items: center;
-        padding: 24px;
+        overflow: hidden;
+        display: block;
+        padding: 0;
         background:
-          radial-gradient(circle at 18% 20%, rgba(200, 149, 45, 0.24), transparent 28rem),
-          radial-gradient(circle at 82% 76%, rgba(181, 31, 26, 0.18), transparent 30rem),
-          linear-gradient(135deg, #17120c, #2a2117 48%, #120f0b);
+          radial-gradient(circle at 20% 18%, rgba(200, 149, 45, 0.3), transparent 26rem),
+          radial-gradient(circle at 78% 78%, rgba(181, 31, 26, 0.22), transparent 30rem),
+          radial-gradient(circle at 52% 46%, rgba(244, 236, 216, 0.08), transparent 22rem),
+          linear-gradient(135deg, #120f0b, #2a2117 48%, #120b08);
         color: var(--paper-soft);
         transition: opacity 700ms ease, visibility 700ms ease, transform 700ms ease;
       }
@@ -149,19 +167,30 @@
       }
 
       .splash-panel {
-        width: min(920px, 100%);
-        border: 1px solid rgba(244, 236, 216, 0.34);
-        background: rgba(244, 236, 216, 0.06);
-        box-shadow: 0 28px 90px rgba(0, 0, 0, 0.38);
-        backdrop-filter: blur(16px);
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        min-height: 100%;
+        border: 0;
+        background:
+          linear-gradient(90deg, rgba(244, 236, 216, 0.055) 1px, transparent 1px),
+          linear-gradient(rgba(244, 236, 216, 0.045) 1px, transparent 1px);
+        background-size: 82px 82px;
+        box-shadow: inset 0 0 110px rgba(0, 0, 0, 0.55);
+        backdrop-filter: none;
       }
 
       .splash-top {
+        position: absolute;
+        z-index: 2;
+        top: 0;
+        left: 0;
+        right: 0;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        padding: 14px 16px;
+        padding: 20px clamp(18px, 4vw, 54px);
         border-bottom: 1px solid rgba(244, 236, 216, 0.22);
         font-family: Arial, sans-serif;
         font-size: 12px;
@@ -175,14 +204,20 @@
       }
 
       .splash-content {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
         padding: clamp(24px, 6vw, 54px);
       }
 
       .splash-content h2 {
-        margin: 0;
-        font-size: clamp(42px, 8vw, 92px);
-        line-height: 0.9;
-        text-transform: uppercase;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
       }
 
       .splash-content h2 span {
@@ -190,55 +225,67 @@
       }
 
       .welcome-lines {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-        margin-top: 24px;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
       }
 
       .welcome-lines span {
-        padding: 11px 12px;
-        border: 1px solid rgba(244, 236, 216, 0.2);
-        background: rgba(255, 255, 255, 0.06);
-        font-family: Arial, sans-serif;
-        font-size: 14px;
-        font-weight: 800;
-        line-height: 1.25;
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--c, #f8eed9);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(38px, var(--s, 7vw), 128px);
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        text-shadow: 0 20px 70px rgba(0, 0, 0, 0.44);
         opacity: 0;
-        transform: translateY(12px);
-        animation: floatIn 520ms ease forwards;
+        transform: translate3d(0, 28px, 0) scale(0.92);
+        animation: welcomeDrift 3.8s ease-in-out forwards;
+        animation-delay: var(--d, 0ms);
       }
 
       .welcome-lines span:nth-child(2) {
-        animation-delay: 130ms;
+        --d: 180ms;
       }
 
       .welcome-lines span:nth-child(3) {
-        animation-delay: 260ms;
+        --d: 360ms;
       }
 
       .welcome-lines span:nth-child(4) {
-        animation-delay: 390ms;
+        --d: 540ms;
       }
 
       .welcome-lines span:nth-child(5) {
-        animation-delay: 520ms;
+        --d: 720ms;
       }
 
       .welcome-lines span:nth-child(6) {
-        animation-delay: 650ms;
+        --d: 900ms;
       }
 
       .welcome-lines span:nth-child(7) {
-        animation-delay: 780ms;
+        --d: 1080ms;
       }
 
       .splash-bottom {
+        position: absolute;
+        z-index: 2;
+        left: 0;
+        right: 0;
+        bottom: 0;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 16px;
-        padding: 14px 16px;
+        padding: 20px clamp(18px, 4vw, 54px);
         border-top: 1px solid rgba(244, 236, 216, 0.22);
         color: #d8cdbb;
         font-family: Arial, sans-serif;
@@ -1422,19 +1469,19 @@
           <span>AI Product & Automation Builder</span>
         </div>
         <div class="splash-content">
-          <h2>Welcome to <span>my profile</span></h2>
+          <h2>Welcome</h2>
           <div class="welcome-lines" aria-label="Welcome in international languages">
-            <span>English: Welcome to my profile</span>
-            <span>Chinese: 欢迎来到我的个人主页</span>
-            <span>Italian: Benvenuto nel mio profilo</span>
-            <span>French: Bienvenue sur mon profil</span>
-            <span>German: Willkommen auf meinem Profil</span>
-            <span>Spanish: Bienvenido a mi perfil</span>
-            <span>Japanese: プロフィールへようこそ</span>
+            <span style="--x: 9%; --y: 18%; --s: 9vw; --c: #fff7e7; --dx: 34px;">Welcome</span>
+            <span style="--x: 55%; --y: 16%; --s: 7vw; --c: #f3c759; --dx: -28px;">欢迎</span>
+            <span style="--x: 16%; --y: 45%; --s: 7vw; --c: #f8eed9; --dx: 42px;">Benvenuto</span>
+            <span style="--x: 58%; --y: 42%; --s: 7vw; --c: #d7c3a1; --dx: -38px;">Bienvenue</span>
+            <span style="--x: 8%; --y: 70%; --s: 6vw; --c: #e0b347; --dx: 30px;">Willkommen</span>
+            <span style="--x: 48%; --y: 69%; --s: 6vw; --c: #fff5dd; --dx: -22px;">Bienvenido</span>
+            <span style="--x: 70%; --y: 58%; --s: 5vw; --c: #f3c759; --dx: 26px;">ようこそ</span>
           </div>
         </div>
         <div class="splash-bottom">
-          <span>Opening a portfolio built around products, systems, and measurable execution.</span>
+          <span>Opening portfolio...</span>
           <button class="skip-intro" type="button">Enter Portfolio</button>
         </div>
       </div>
