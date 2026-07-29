@@ -385,7 +385,7 @@
       }
 
       main {
-        padding: 24px;
+        padding: clamp(16px, 2.2vw, 34px);
       }
 
       .hero {
@@ -607,8 +607,8 @@
 
       .front-grid {
         display: grid;
-        grid-template-columns: 1.16fr 0.84fr;
-        gap: 20px;
+        grid-template-columns: 1fr;
+        gap: 22px;
       }
 
       .lead-story {
@@ -632,27 +632,33 @@
         overflow: hidden;
         border-bottom: 2px solid var(--line);
         background: #e8dfcc;
+        padding: clamp(10px, 1.2vw, 18px);
       }
 
       .story-image img {
         aspect-ratio: 16 / 9;
-        object-fit: cover;
+        object-fit: contain;
       }
 
       .live-frame {
         position: relative;
         overflow: hidden;
-        border: 2px solid var(--line);
+        border: 2px solid #14110d;
+        border-radius: 12px;
         background: #14110d;
-        box-shadow: 7px 7px 0 rgba(23, 18, 12, 0.16);
+        box-shadow:
+          0 20px 42px rgba(23, 18, 12, 0.18),
+          0 0 0 1px rgba(255, 255, 255, 0.08) inset;
         transition: transform 220ms ease, box-shadow 220ms ease;
       }
 
       .story-image .live-frame,
       .case-card .visual .live-frame,
       .project-card .thumb .live-frame {
-        border: 0;
-        box-shadow: none;
+        border: 2px solid #14110d;
+        box-shadow:
+          0 20px 42px rgba(23, 18, 12, 0.18),
+          0 0 0 1px rgba(255, 255, 255, 0.08) inset;
       }
 
       .case-card .visual .live-frame,
@@ -686,6 +692,7 @@
         font-family: Arial, sans-serif;
         font-size: 11px;
         font-weight: 800;
+        border-radius: 9px 9px 0 0;
       }
 
       .browser-chrome > * {
@@ -747,7 +754,7 @@
         position: relative;
         overflow: hidden;
         aspect-ratio: 16 / 9;
-        background: #ede3d0;
+        background: #f5efe2;
       }
 
       .screen::after {
@@ -765,10 +772,12 @@
       }
 
       .screen img {
+        width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
         object-position: top center;
         transition: transform 1.4s ease;
+        background: #f5efe2;
       }
 
       .screen img[alt*="FitFuziion Wellness App product showcase"], img[alt*="FitFuziion Wellness App showcase poster"] {
@@ -777,7 +786,7 @@
       }
 
       .live-frame:hover .screen img {
-        transform: scale(1.035);
+        transform: scale(1.01);
       }
 
       .mobile-frame {
@@ -972,13 +981,15 @@
 
       .project-card.compact {
         display: grid;
-        grid-template-columns: minmax(238px, 0.72fr) minmax(0, 1fr);
+        grid-template-columns: 1fr;
       }
 
       .project-card .thumb {
         min-height: 100%;
-        border-right: 2px solid var(--line);
+        border-right: 0;
+        border-bottom: 2px solid var(--line);
         background: #e8dfcc;
+        padding: clamp(10px, 1.2vw, 18px);
       }
 
       .project-card .thumb img {
@@ -997,11 +1008,14 @@
       }
 
       .mock-dashboard {
-        min-height: 230px;
+        min-height: 360px;
         padding: 14px;
+        border: 2px solid #14110d;
+        border-radius: 12px;
         background: #111;
         color: white;
         font-family: Arial, sans-serif;
+        box-shadow: 0 20px 42px rgba(23, 18, 12, 0.18);
       }
 
       .mock-dashboard .mock-bar {
@@ -1099,46 +1113,51 @@
 
       .case-grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 18px;
+        grid-template-columns: 1fr;
+        gap: 24px;
       }
 
       .case-card {
         display: grid;
-        grid-template-columns: 0.86fr 1.14fr;
-        min-height: 340px;
+        grid-template-columns: 1fr;
+        min-height: 0;
         border: 2px solid var(--line);
         background: #fffaf0;
         transition: transform 220ms ease, box-shadow 220ms ease;
       }
 
       .case-card.reverse {
-        grid-template-columns: 1.14fr 0.86fr;
+        grid-template-columns: 1fr;
       }
 
       .case-card .visual {
+        order: 1;
         overflow: hidden;
-        border-right: 2px solid var(--line);
+        border-right: 0;
+        border-bottom: 2px solid var(--line);
         background: #efe4cf;
+        padding: clamp(10px, 1.2vw, 18px);
       }
 
       .case-card.reverse .visual {
         border-right: 0;
-        border-left: 2px solid var(--line);
+        border-left: 0;
+        border-bottom: 2px solid var(--line);
       }
 
       .case-card .visual img {
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
       }
 
       .case-card .text {
-        padding: 16px;
+        order: 2;
+        padding: clamp(16px, 2vw, 26px);
       }
 
       .case-card h3 {
         margin: 7px 0 10px;
-        font-size: 32px;
+        font-size: clamp(28px, 3.5vw, 46px);
         line-height: 1;
       }
 
